@@ -277,6 +277,22 @@ describe('IndexNowSubmitter', () => {
       expect(mock.history.post.length).toBe(2); // 1 post per child sitemap
     });
 
+    test('submitFromSitemap should not loop on self-referencing sitemap indexes', async () => {
+      const indexA = 'https://test-host.com/index-a.xml';
+      const indexB = 'https://test-host.com/index-b.xml';
+      const sitemapIndex = (...locs: string[]) => `
+        <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+          ${locs.map(loc => `<sitemap><loc>${loc}</loc></sitemap>`).join('')}
+        </sitemapindex>
+      `;
+      mock.onGet(indexA).reply(200, sitemapIndex(indexA, indexB));
+      mock.onGet(indexB).reply(200, sitemapIndex(indexA));
+
+      await submitter.submitFromSitemap(indexA);
+
+      expect(mock.history.get.length).toBe(2);
+    });
+
     test('notifyDeleted should submit deleted URLs for re-crawling', async () => {
       mock.onPost('https://test.com/IndexNow').reply(200);
       await submitter.notifyDeleted([

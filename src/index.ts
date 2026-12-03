@@ -214,6 +214,16 @@ class IndexNowSubmitter {
   }
 
   async submitFromSitemap(sitemapUrl: string, modifiedSince?: Date): Promise<void> {
+    await this.processSitemap(sitemapUrl, modifiedSince, new Set());
+  }
+
+  private async processSitemap(sitemapUrl: string, modifiedSince: Date | undefined, visited: Set<string>): Promise<void> {
+    if (visited.has(sitemapUrl)) {
+      logger.warn(`Skipping already visited sitemap: ${sitemapUrl}`);
+      return;
+    }
+    visited.add(sitemapUrl);
+
     try {
       const response = await axios.get(sitemapUrl);
       const result: any = await parseXml(response.data);
@@ -225,7 +235,7 @@ class IndexNowSubmitter {
           .filter(Boolean) || [];
         logger.info(`Found sitemap index with ${sitemapUrls.length} child sitemaps`);
         for (const childUrl of sitemapUrls) {
-          await this.submitFromSitemap(childUrl, modifiedSince);
+          await this.processSitemap(childUrl, modifiedSince, visited);
         }
         return;
       }
