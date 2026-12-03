@@ -123,7 +123,8 @@ class IndexNowSubmitter {
       urlList: urls
     };
 
-    logger.info(`Submitting batch of ${urls.length} urls: ${urls}`);
+    logger.info(`Submitting batch of ${urls.length} URLs`);
+    logger.debug(`Batch URLs: ${urls.join(', ')}`);
 
     try {
       const startTime = Date.now();
