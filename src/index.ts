@@ -214,6 +214,9 @@ class IndexNowSubmitter {
   }
 
   async submitFromSitemap(sitemapUrl: string, modifiedSince?: Date): Promise<void> {
+    if (modifiedSince && isNaN(modifiedSince.getTime())) {
+      throw new Error('Invalid modifiedSince date');
+    }
     await this.processSitemap(sitemapUrl, modifiedSince, new Set());
   }
 

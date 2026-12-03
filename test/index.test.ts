@@ -293,6 +293,12 @@ describe('IndexNowSubmitter', () => {
       expect(mock.history.get.length).toBe(2);
     });
 
+    test('submitFromSitemap should reject an invalid modifiedSince date', async () => {
+      await expect(submitter.submitFromSitemap('https://test-host.com/sitemap.xml', new Date('not-a-date')))
+        .rejects.toThrow('Invalid modifiedSince date');
+      expect(mock.history.get.length).toBe(0);
+    });
+
     test('notifyDeleted should submit deleted URLs for re-crawling', async () => {
       mock.onPost('https://test.com/IndexNow').reply(200);
       await submitter.notifyDeleted([
