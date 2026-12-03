@@ -12,6 +12,9 @@
         "indexnow-submitter": "dist/index.js"
     },
     "types": "dist/index.d.ts",
+    "files": [
+        "dist"
+    ],
     "scripts": {
         "build": "tsc",
         "test": "jest --config jest.config.js",
