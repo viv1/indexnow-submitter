@@ -76,6 +76,10 @@ class IndexNowSubmitter {
       throw new Error(`Invalid key format: must be 8-128 characters, only alphanumeric and dashes allowed`);
     }
 
+    if (this.config.host.includes('/')) {
+      throw new Error('Invalid host: use a bare hostname such as example.com, without scheme or path');
+    }
+
     if (!Number.isInteger(this.config.batchSize) || this.config.batchSize < 1) {
       throw new Error('batchSize must be a positive integer');
     }

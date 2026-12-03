@@ -155,6 +155,14 @@ describe('IndexNowSubmitter', () => {
       }).toThrow('batchSize cannot exceed 10000');
     });
 
+    test('constructor should throw if host includes a scheme or path', () => {
+      for (const host of ['https://example.com', 'example.com/blog']) {
+        expect(() => {
+          new IndexNowSubmitter({ key: 'valid-key-1234', host });
+        }).toThrow('Invalid host');
+      }
+    });
+
     test('constructor should throw if batchSize is not a positive integer', () => {
       for (const batchSize of [0, -1, NaN, 1.5]) {
         expect(() => {
