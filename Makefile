@@ -8,7 +8,7 @@ TSC := ./node_modules/.bin/tsc
 JEST := ./node_modules/.bin/jest
 
 # Phony targets
-.PHONY: all clean build test lint coverage publish-patch publish-minor publish-major
+.PHONY: all clean build test coverage publish-patch publish-minor publish-major
 
 # Default target
 all: build
@@ -24,10 +24,6 @@ build: clean
 # Run tests
 test:
 	$(JEST)
-
-# Run linter
-lint:
-	$(NPM) run lint
 
 # Generate test coverage
 coverage:
@@ -59,14 +55,6 @@ install:
 update:
 	$(NPM) update
 
-# Start the development process
-dev:
-	$(NPM) run dev
-
-# Generate documentation
-docs:
-	$(NPM) run docs
-
 # Run the CLI tool (usage: make run ARGS="submit https://example.com")
 run:
 	$(NODE) dist/index.js $(ARGS)
@@ -78,14 +66,11 @@ help:
 	@echo "  clean      - Remove build artifacts"
 	@echo "  build      - Build the project"
 	@echo "  test       - Run tests"
-	@echo "  lint       - Run linter"
 	@echo "  coverage   - Generate test coverage"
 	@echo "  publish-patch - Publish a patch version"
 	@echo "  publish-minor - Publish a minor version"
 	@echo "  publish-major - Publish a major version"
 	@echo "  install    - Install dependencies"
 	@echo "  update     - Update dependencies"
-	@echo "  dev        - Start development process"
-	@echo "  docs       - Generate documentation"
 	@echo "  run        - Run the CLI tool (usage: make run ARGS='submit https://example.com')"
 	@echo "  help       - Show this help message"
