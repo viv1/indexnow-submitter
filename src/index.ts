@@ -76,8 +76,18 @@ class IndexNowSubmitter {
       throw new Error(`Invalid key format: must be 8-128 characters, only alphanumeric and dashes allowed`);
     }
 
+    if (!Number.isInteger(this.config.batchSize) || this.config.batchSize < 1) {
+      throw new Error('batchSize must be a positive integer');
+    }
+
     if (this.config.batchSize > MAX_BATCH_SIZE) {
       throw new Error(`batchSize cannot exceed ${MAX_BATCH_SIZE}`);
+    }
+
+    for (const option of ['rateLimit', 'cacheTTL'] as const) {
+      if (!Number.isInteger(this.config[option]) || this.config[option] < 0) {
+        throw new Error(`${option} must be a non-negative integer`);
+      }
     }
 
     if (!this.config.keyLocation) {

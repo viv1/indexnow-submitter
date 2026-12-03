@@ -155,6 +155,24 @@ describe('IndexNowSubmitter', () => {
       }).toThrow('batchSize cannot exceed 10000');
     });
 
+    test('constructor should throw if batchSize is not a positive integer', () => {
+      for (const batchSize of [0, -1, NaN, 1.5]) {
+        expect(() => {
+          new IndexNowSubmitter({ key: 'valid-key-1234', host: 'example.com', batchSize });
+        }).toThrow('batchSize must be a positive integer');
+      }
+    });
+
+    test('constructor should throw if rateLimit or cacheTTL is invalid', () => {
+      expect(() => {
+        new IndexNowSubmitter({ key: 'valid-key-1234', host: 'example.com', rateLimit: NaN });
+      }).toThrow('rateLimit must be a non-negative integer');
+
+      expect(() => {
+        new IndexNowSubmitter({ key: 'valid-key-1234', host: 'example.com', cacheTTL: -5 });
+      }).toThrow('cacheTTL must be a non-negative integer');
+    });
+
 
   });
 
